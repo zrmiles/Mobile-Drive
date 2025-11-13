@@ -1,0 +1,109 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/white">
+
+    <TextView
+        android:id="@+id/titleText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Результаты поиска"
+        android:textSize="24sp"
+        android:gravity="center"
+        android:fontFamily="@font/montt"
+        android:padding="16dp" />
+
+    <androidx.appcompat.widget.SearchView
+        android:id="@+id/searchView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="16dp"
+        app:queryHint="Уточните поиск..."
+        android:fontFamily="@font/montt"/>
+
+    <TextView
+        android:id="@+id/searchQueryText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="По запросу: "
+        android:fontFamily="@font/montt"
+        android:textSize="16sp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="8dp" />
+
+    <TextView
+        android:id="@+id/resultsCountText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Найдено: 0 автомобилей"
+        android:textSize="14sp"
+        android:fontFamily="@font/montt"
+        android:textColor="@color/purple_700"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/carsRecyclerView"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:visibility="gone" />
+
+        <include
+            layout="@layout/layout_loading"
+            android:id="@+id/loadingLayout"
+            android:visibility="gone" />
+
+        <include
+            layout="@layout/layout_error"
+            android:id="@+id/errorLayout"
+            android:visibility="gone" />
+
+        <LinearLayout
+            android:id="@+id/emptyResultsLayout"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:visibility="gone"
+            android:padding="32dp">
+
+            <TextView
+                android:id="@+id/emptyTitleText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Ничего не найдено"
+                android:fontFamily="@font/montt"
+                android:textSize="18sp" />
+
+            <TextView
+                android:id="@+id/emptyMessageText"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Попробуйте изменить параметры поиска"
+                android:fontFamily="@font/montt"
+                android:textSize="14sp"
+                android:layout_marginTop="8dp" />
+
+            <Button
+                android:id="@+id/retrySearchButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Изменить поиск"
+                android:fontFamily="@font/montt"
+                android:layout_marginTop="16dp" />
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+</LinearLayout>
